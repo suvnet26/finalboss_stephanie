@@ -1,1 +1,41 @@
-﻿Console.WriteLine("Hello, World!");
+﻿
+using Hotel.Core;
+using Hotel.Infrastructure;
+using System;
+
+Console.WriteLine("WELCOME TO HOTEL MANAGEMENT");
+Console.WriteLine("---------------------------");
+
+/*HotelService hotelService = new(new SQLRepository());
+BookingService bookingService = new(new SQLRepository());*/
+
+IMenuOption[] options = [
+    new RoomMenu(),
+    new BookingMenu(),
+    new GuestMenu(),
+    new PaymentMenu(),
+    new RecensionsMenu(),
+    new PersonalAndTasksMenu()
+];
+
+while (true)
+{
+    Console.Clear();
+
+    for (int i = 0; i < options.Length; i++)
+    {
+        Console.WriteLine(options[i]);
+    }
+    Console.WriteLine($"{options.Length + 1}. End");
+    Console.Write("Choice: ");
+
+    var input = int.Parse(Console.ReadLine() ?? "0");
+
+    if (input == options.Length + 1)
+        break;
+
+    if (input > 0 && input <= options.Length)
+        options[input - 1].Run();
+    else
+        Console.WriteLine("Invalid Option!");
+}
