@@ -1,0 +1,4 @@
+interface IMenuOption
+{
+    void Run();
+}
