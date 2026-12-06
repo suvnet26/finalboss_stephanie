@@ -1,4 +1,4 @@
-class Recensions : IMenuOption
+class RecensionsMenu : IMenuOption
 {
     public void Run()
     {
