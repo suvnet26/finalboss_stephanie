@@ -3,6 +3,15 @@ using Hotel.Core;
 using Hotel.Infrastructure;
 using System;
 
+DotNetEnv.Env.TraversePath().Load();
+
+var connectionString = Environment.GetEnvironmentVariable("FINALBOSS_CONNECTION_STRING");
+if (string.IsNullOrWhiteSpace(connectionString))
+    throw new InvalidOperationException("FINALBOSS_CONNECTION_STRING saknas i .env.");
+
+var db = new SqlDbConnection(connectionString);
+var bookingRepository = new BookingRepository(db);
+
 Console.WriteLine("WELCOME TO HOTEL MANAGEMENT");
 Console.WriteLine("---------------------------");
 
@@ -11,7 +20,7 @@ BookingService bookingService = new(new SQLRepository());*/
 
 IMenuOption[] options = [
     new RoomMenu(),
-    new BookingMenu(),
+    new BookingMenu(bookingRepository),
     new GuestMenu(),
     new PaymentMenu(),
     new RecensionsMenu(),
