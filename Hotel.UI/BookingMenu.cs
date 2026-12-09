@@ -1,4 +1,6 @@
-class BookingMenu : IMenuOption
+using Hotel.Infrastructure;
+
+class BookingMenu(BookingRepository bookingRepository) : IMenuOption
 {
     public void Run()
     {
@@ -18,6 +20,11 @@ class BookingMenu : IMenuOption
         switch (input)
         {
             case 1:
+            var bookings = bookingRepository.GetAllAsync().GetAwaiter().GetResult();
+            foreach (var booking in bookings)
+                Console.WriteLine($"Booking {booking.Id}: {booking.BookingDate}, guest {booking.GuestId}");
+            Console.WriteLine("Press Enter to continue...");
+            Console.ReadLine();
             break; 
             
             case 2:
