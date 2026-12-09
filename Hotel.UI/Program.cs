@@ -11,6 +11,7 @@ if (string.IsNullOrWhiteSpace(connectionString))
 
 var db = new SqlDbConnection(connectionString);
 var bookingRepository = new BookingRepository(db);
+var roomRepository = new RoomRepository(db);
 
 Console.WriteLine("WELCOME TO HOTEL MANAGEMENT");
 Console.WriteLine("---------------------------");
@@ -19,7 +20,7 @@ Console.WriteLine("---------------------------");
 BookingService bookingService = new(new SQLRepository());*/
 
 IMenuOption[] options = [
-    new RoomMenu(),
+    new RoomMenu(roomRepository),
     new BookingMenu(bookingRepository),
     new GuestMenu(),
     new PaymentMenu(),

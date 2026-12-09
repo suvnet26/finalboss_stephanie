@@ -1,4 +1,6 @@
-class RoomMenu : IMenuOption
+using Hotel.Infrastructure;
+
+class RoomMenu(RoomRepository roomRepository) : IMenuOption
 {
     public void Run()
     {
@@ -18,6 +20,11 @@ class RoomMenu : IMenuOption
         switch (input)
         {
             case 1:
+            var rooms = roomRepository.GetAllAsync().GetAwaiter().GetResult();
+            foreach (var room in rooms)
+            Console.WriteLine($"Room {room.RoomNumber}: {room.Description}, available from {room.AvailableFrom}");          
+            Console.WriteLine("Press Enter to continue...");
+            Console.ReadLine();
             break; 
             
             case 2:
