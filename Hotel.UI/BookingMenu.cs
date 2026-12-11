@@ -20,7 +20,7 @@ class BookingMenu(BookingRepository bookingRepository) : IMenuOption
         switch (input)
         {
             case 1:
-            var bookings = bookingRepository.GetAllAsync().GetAwaiter().GetResult();
+            var bookings = bookingRepository.GetAll();
             foreach (var booking in bookings)
                 Console.WriteLine($"Booking {booking.Id}: {booking.BookingDate}, guest {booking.GuestId}");
             Console.WriteLine("Press Enter to continue...");

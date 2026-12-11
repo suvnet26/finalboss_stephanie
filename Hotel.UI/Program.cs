@@ -16,9 +16,6 @@ var roomRepository = new RoomRepository(db);
 Console.WriteLine("WELCOME TO HOTEL MANAGEMENT");
 Console.WriteLine("---------------------------");
 
-/*HotelService hotelService = new(new SQLRepository());
-BookingService bookingService = new(new SQLRepository());*/
-
 IMenuOption[] options = [
     new RoomMenu(roomRepository),
     new BookingMenu(bookingRepository),

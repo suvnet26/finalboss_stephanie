@@ -4,11 +4,13 @@ namespace Hotel.Infrastructure;
 
 public class BookingRepository(SqlDbConnection db)
 {
-    public async Task<IEnumerable<Booking>> GetAllAsync()
+    public IEnumerable<Booking> GetAll()
     {
         const string sql = "SELECT id AS Id, bookingDate AS BookingDate, guestId AS GuestId FROM Booking";
 
-        await using var connection = db.CreateConnection();
-        return await connection.QueryAsync<Booking>(sql);
+        using var connection = db.CreateConnection();
+        return connection.Query<Booking>(sql);
     }
+
+    
 }

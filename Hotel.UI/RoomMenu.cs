@@ -20,7 +20,7 @@ class RoomMenu(RoomRepository roomRepository) : IMenuOption
         switch (input)
         {
             case 1:
-            var rooms = roomRepository.GetAllAsync().GetAwaiter().GetResult();
+            var rooms = roomRepository.GetAll();
             foreach (var room in rooms)
             Console.WriteLine($"Room {room.RoomNumber}: {room.Description}, available from {room.AvailableFrom}");          
             Console.WriteLine("Press Enter to continue...");
