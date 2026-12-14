@@ -12,39 +12,40 @@ class PersonalAndTasksMenu : IMenuOption
         Console.WriteLine("5: Show All Tasks");
         Console.WriteLine("6: Update Task Status");
         Console.WriteLine("7: Back To Main Menu");
-        
+
         Console.Write("Choice: ");
         var input = int.Parse(Console.ReadLine());
 
         switch (input)
         {
             case 1:
-            break; 
-            
+                break;
+
             case 2:
-            break;
+                break;
 
             case 3:
-            break;
+                break;
 
             case 4:
-            break;
+                break;
 
             case 5:
-            break;
+                break;
 
             case 6:
-            break;
+                break;
 
             case 7:
-            break;
+                break;
 
             default:
-            Console.WriteLine("Invalid Option");
-            break;
+                Console.WriteLine("Invalid Option");
+                break;
         }
-}
-     public override string ToString()
+    }
+
+    public override string ToString()
     {
         return "[6] Personal And Tasks Menu";
     }

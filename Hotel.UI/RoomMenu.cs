@@ -13,41 +13,42 @@ class RoomMenu(RoomRepository roomRepository) : IMenuOption
         Console.WriteLine("4: Change Status Off Room");
         Console.WriteLine("5: Update Room");
         Console.WriteLine("6: Back To Main Menu");
-        
+
         Console.Write("Choice: ");
         var input = int.Parse(Console.ReadLine());
 
         switch (input)
         {
             case 1:
-            var rooms = roomRepository.GetAll();
-            foreach (var room in rooms)
-            Console.WriteLine($"Room {room.RoomNumber}: {room.Description}, available from {room.AvailableFrom}");          
-            Console.WriteLine("Press Enter to continue...");
-            Console.ReadLine();
-            break; 
-            
+                var rooms = roomRepository.GetAll();
+                foreach (var room in rooms)
+                    Console.WriteLine($"Room {room.RoomNumber}: {room.Description}, available from {room.AvailableFrom}");
+                Console.WriteLine("Press Enter to continue...");
+                Console.ReadLine();
+                break;
+
             case 2:
-            break;
+                break;
 
             case 3:
-            break;
+                break;
 
             case 4:
-            break;
+                break;
 
             case 5:
-            break;
+                break;
 
             case 6:
-            break;
+                break;
 
             default:
-            Console.WriteLine("Invalid Option");
-            break;
+                Console.WriteLine("Invalid Option");
+                break;
         }
-}
-     public override string ToString()
+    }
+
+    public override string ToString()
     {
         return "[1] Room Menu";
     }

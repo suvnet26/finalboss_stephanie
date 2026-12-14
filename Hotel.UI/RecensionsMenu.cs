@@ -9,30 +9,31 @@ class RecensionsMenu : IMenuOption
         Console.WriteLine("2: Add Recension");
         Console.WriteLine("3: Show Recension For A Room");
         Console.WriteLine("4: Back To Main Menu");
-        
+
         Console.Write("Choice: ");
         var input = int.Parse(Console.ReadLine());
 
         switch (input)
         {
             case 1:
-            break; 
-            
+                break;
+
             case 2:
-            break;
+                break;
 
             case 3:
-            break;
+                break;
 
             case 4:
-            break;
+                break;
 
             default:
-            Console.WriteLine("Invalid Option");
-            break;
+                Console.WriteLine("Invalid Option");
+                break;
         }
-}
-     public override string ToString()
+    }
+
+    public override string ToString()
     {
         return "[5] Recensions Menu";
     }

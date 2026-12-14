@@ -19,7 +19,7 @@ Console.WriteLine("---------------------------");
 
 IMenuOption[] options = [
     new RoomMenu(roomRepository),
-    new BookingMenu(bookingRepository),
+    new BookingMenu(bookingRepository, guestRepository, roomRepository),
     new GuestMenu(guestRepository),
     new PaymentMenu(),
     new RecensionsMenu(),
